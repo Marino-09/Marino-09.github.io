@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<!-- CV une page A4 en français (HTML + CSS uniquement) -->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>CV — RAZAFIMANANA Jean Marino (FR)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Configuration stricte d'une page A4 sans marges d'impression */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      /* Conserve les couleurs de fond lors de l'export PDF */
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: #d7e0ec;
+      color: #0f2038;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Conteneur exact aux dimensions d'une feuille A4 (210mm x 297mm) */
+    .page-cv {
+      width: 210mm;
+      height: 297mm;
+      background-color: #e8edf5;
+      padding: 12mm;
+      display: flex;
+      flex-direction: column;
+      gap: 10mm;
+      overflow: hidden;
+    }
+
+    /* Bandeau clair en haut avec photo et identité */
+    .bandeau-haut {
+      background-color: #f4f7fb;
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      align-items: center;
+      border: 1px solid #d0dbe9;
+    }
+
+    /* Cadre carré arrondi avec fond bleu clair derrière la photo */
+    .photo-cadre {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #bfdbfe, #60a5fa);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-cadre img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .identite h1 {
+      font-size: 22px;
+      line-height: 1.15;
+      color: #0f2038;
+      letter-spacing: 0.4px;
+    }
+
+    .identite h1 span {
+      display: block;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    /* Pastille bleu marine avec le titre */
+    .pastille-titre {
+      display: inline-block;
+      margin-top: 6px;
+      background-color: #0f2038;
+      color: #e6edf7;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .separateur {
+      height: 1px;
+      background-color: #cbd5e1;
+      margin: 10px 0;
+    }
+
+    /* Ligne des contacts avec petites icônes SVG */
+    .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11px;
+      color: #0f2038;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .contact-item svg {
+      color: #3b82f6;
+      flex-shrink: 0;
+    }
+
+    /* Grille principale en 2 colonnes : gauche étroite, droite large */
+    .corps-cv {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 72mm 1fr;
+      gap: 8mm;
+      min-height: 0;
+    }
+
+    /* Colonne gauche bleu marine */
+    .colonne-gauche {
+      background-color: #0f2038;
+      color: #e6edf7;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Colonne droite claire */
+    .colonne-droite {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-top: 4px;
+    }
+
+    /* Titres de section en majuscules avec petit trait bleu dessous */
+    .titre-section {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      padding-bottom: 5px;
+      position: relative;
+    }
+
+    .titre-section::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 28px;
+      height: 2.5px;
+      background-color: #3b82f6;
+      border-radius: 2px;
+    }
+
+    .profil-texte {
+      font-size: 11px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    /* Liste des compétences avec 3 pastilles */
+    .competences-liste {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .competence-ligne {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      gap: 6px;
+    }
+
+    .competence-nom {
+      font-weight: 600;
+      color: #e6edf7;
+    }
+
+    .competence-niveau {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #9fb0c8;
+      font-size: 9.5px;
+    }
+
+    .pastilles {
+      display: flex;
+      gap: 3px;
+    }
+
+    .pastille {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1px solid #3b82f6;
+    }
+
+    .pastille.pleine {
+      background-color: #3b82f6;
+    }
+
+    /* Badges technologies */
+    .technos-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .techno-badge {
+      background-color: #172d4d;
+      border: 1px solid #284673;
+      color: #e6edf7;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    /* Frise verticale (timeline) pour les projets */
+    .timeline {
+      position: relative;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      bottom: 5px;
+      width: 2px;
+      background-color: #bfdbfe;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -17px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #3b82f6;
+      border: 2px solid #e8edf5;
+    }
+
+    .projet-titre {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f2038;
+    }
+
+    .projet-sous-titre {
+      font-size: 10.5px;
+      color: #3b82f6;
+      font-weight: 600;
+      margin: 2px 0 5px;
+    }
+
+    .projet-puces {
+      padding-left: 15px;
+      font-size: 10.8px;
+      line-height: 1.45;
+      color: #1e293b;
+    }
+
+    .projet-puces li + li {
+      margin-top: 2px;
+    }
+
+    /* Bloc Formation */
+    .formation-carte {
+      background-color: #f4f7fb;
+      border: 1px solid #d0dbe9;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .formation-ecole {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f2038;
+    }
+
+    .formation-detail {
+      font-size: 11px;
+      color: #334155;
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .formation-niveau {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #0f2038;
+      background-color: #dbeafe;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-cv">
+    <!-- Bandeau supérieur : photo + identité + contacts -->
+    <header class="bandeau-haut">
+      <div class="photo-cadre">
+        <img src="assets/photo.png" alt="Portrait de RAZAFIMANANA Jean Marino">
+      </div>
+
+      <div class="identite">
+        <h1>RAZAFIMANANA <span>Jean Marino</span></h1>
+        <p class="pastille-titre">Étudiant en informatique, développeur web &amp; mobile</p>
+        <div class="separateur"></div>
+
+        <div class="contacts">
+          <div class="contact-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>0380669389</span>
+          </div>
+
+          <div class="contact-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-10 6L2 7"/>
+            </svg>
+            <span>jeanmarino138@gmail.com</span>
+          </div>
+
+          <div class="contact-item">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+            <span>github.com/Marino-09</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Corps du CV en 2 colonnes -->
+    <div class="corps-cv">
+      <!-- Colonne gauche : PROFIL, COMPÉTENCES, TECHNOLOGIES -->
+      <aside class="colonne-gauche">
+        <section>
+          <h2 class="titre-section">Profil</h2>
+          <p class="profil-texte">
+            Étudiant en L2 à l'ISPM (Informatique de Gestion, Génie Logiciel et Intelligence Artificielle), je conçois des applications web et mobiles avec Flutter. Disponible pour des projets de développement web et mobile.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="titre-section">Compétences</h2>
+          <div class="competences-liste">
+            <div class="competence-ligne">
+              <span class="competence-nom">Flutter (Dart)</span>
+              <span class="competence-niveau">
+                <span>Intermédiaire</span>
+                <span class="pastilles"><i class="pastille pleine"></i><i class="pastille pleine"></i><i class="pastille"></i></span>
+              </span>
+            </div>
+            <div class="competence-ligne">
+              <span class="competence-nom">HTML/CSS</span>
+              <span class="competence-niveau">
+                <span>Intermédiaire</span>
+                <span class="pastilles"><i class="pastille pleine"></i><i class="pastille pleine"></i><i class="pastille"></i></span>
+              </span>
+            </div>
+            <div class="competence-ligne">
+              <span class="competence-nom">SQL</span>
+              <span class="competence-niveau">
+                <span>Intermédiaire</span>
+                <span class="pastilles"><i class="pastille pleine"></i><i class="pastille pleine"></i><i class="pastille"></i></span>
+              </span>
+            </div>
+            <div class="competence-ligne">
+              <span class="competence-nom">PHP</span>
+              <span class="competence-niveau">
+                <span>Intermédiaire</span>
+                <span class="pastilles"><i class="pastille pleine"></i><i class="pastille pleine"></i><i class="pastille"></i></span>
+              </span>
+            </div>
+            <div class="competence-ligne">
+              <span class="competence-nom">C</span>
+              <span class="competence-niveau">
+                <span>Intermédiaire</span>
+                <span class="pastilles"><i class="pastille pleine"></i><i class="pastille pleine"></i><i class="pastille"></i></span>
+              </span>
+            </div>
+            <div class="competence-ligne">
+              <span class="competence-nom">JavaScript</span>
+              <span class="competence-niveau">
+                <span>Débutant</span>
+                <span class="pastilles"><i class="pastille pleine"></i><i class="pastille"></i><i class="pastille"></i></span>
+              </span>
+            </div>
+            <div class="competence-ligne">
+              <span class="competence-nom">Python</span>
+              <span class="competence-niveau">
+                <span>Débutant</span>
+                <span class="pastilles"><i class="pastille pleine"></i><i class="pastille"></i><i class="pastille"></i></span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="titre-section">Technologies</h2>
+          <div class="technos-badges">
+            <span class="techno-badge">Flutter</span>
+            <span class="techno-badge">Dart</span>
+            <span class="techno-badge">HTML</span>
+            <span class="techno-badge">CSS</span>
+            <span class="techno-badge">JS</span>
+            <span class="techno-badge">SQL</span>
+            <span class="techno-badge">PHP</span>
+            <span class="techno-badge">C</span>
+            <span class="techno-badge">Python</span>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Colonne droite : PROJETS (frise) puis FORMATION -->
+      <div class="colonne-droite">
+        <section>
+          <h2 class="titre-section">Projets</h2>
+          <div class="timeline">
+            <article class="timeline-item">
+              <h3 class="projet-titre">DelphyTrack</h3>
+              <p class="projet-sous-titre">Application mobile de suivi d'habitudes · Flutter, Dart</p>
+              <ul class="projet-puces">
+                <li>Suivi quotidien, séries et statistiques</li>
+                <li>Rappels, challenges, mode clair et sombre</li>
+              </ul>
+            </article>
+
+            <article class="timeline-item">
+              <h3 class="projet-titre">Landing page de DelphyTrack</h3>
+              <p class="projet-sous-titre">Site vitrine responsive · HTML, CSS, JavaScript</p>
+              <ul class="projet-puces">
+                <li>Présentation des fonctionnalités de l'application</li>
+              </ul>
+            </article>
+
+            <article class="timeline-item">
+              <h3 class="projet-titre">LCA Atsimoniavoko</h3>
+              <p class="projet-sous-titre">Logiciel de gestion scolaire d'un lycée · Flutter, Dart, Windows</p>
+              <ul class="projet-puces">
+                <li>Élèves, enseignants, examens et résultats</li>
+                <li>Finances, comptabilité, impression et export PDF</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="titre-section">Formation</h2>
+          <div class="formation-carte">
+            <p class="formation-ecole">ISPM</p>
+            <p class="formation-detail">Informatique de Gestion, Génie Logiciel et Intelligence Artificielle</p>
+            <span class="formation-niveau">L2 (en cours)</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

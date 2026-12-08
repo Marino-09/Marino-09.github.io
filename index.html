@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<!-- Déclaration du document HTML5 et langue par défaut en français -->
+<html lang="fr">
+<head>
+  <!-- Encodage UTF-8 pour afficher correctement les accents -->
+  <meta charset="UTF-8">
+  <!-- Balise viewport indispensable pour l'affichage mobile-first -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAZAFIMANANA Jean Marino — Portfolio</title>
+
+  <!-- Chargement de la police Inter depuis Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lien vers notre feuille de style CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========================
+       1. BARRE DE NAVIGATION
+       ======================== -->
+  <header class="navbar">
+    <div class="container navbar-contenu">
+      <!-- Logo texte qui ramène en haut de la page -->
+      <a href="#accueil" class="logo">RAZAFIMANANA Jean Marino</a>
+
+      <!-- Bouton menu burger visible uniquement sur mobile -->
+      <button class="burger" id="burger-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Menu de navigation principal -->
+      <nav class="nav-menu" id="nav-menu" aria-label="Navigation principale">
+        <a href="#accueil" data-i18n="nav_accueil">Accueil</a>
+        <a href="#apropos" data-i18n="nav_apropos">À propos</a>
+        <a href="#competences" data-i18n="nav_competences">Compétences</a>
+        <a href="#projets" data-i18n="nav_projets">Projets</a>
+        <a href="#parcours" data-i18n="nav_parcours">Parcours</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+
+        <!-- Actions à droite : changement de langue et téléchargement du CV -->
+        <div class="nav-actions">
+          <button class="btn-lang" id="lang-btn" type="button" aria-label="Changer de langue">FR | EN</button>
+          <a href="assets/cv-fr.pdf" download class="btn btn-cv" id="cv-btn" data-i18n="nav_cv">Télécharger mon CV</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenu principal de la page -->
+  <main>
+
+    <!-- ========================
+         2. SECTION ACCUEIL (HERO)
+         ======================== -->
+    <section id="accueil" class="hero">
+      <div class="container hero-grille">
+        <!-- Colonne gauche : texte de présentation (animé à l'ouverture) -->
+        <div class="hero-texte">
+          <span class="badge-dispo" data-i18n="hero_badge">Disponible pour des projets de développement web et mobile</span>
+          <h1>RAZAFIMANANA Jean Marino</h1>
+          <p class="hero-titre" data-i18n="hero_titre">Étudiant en informatique, développeur web &amp; mobile</p>
+          <p class="hero-accroche" data-i18n="hero_accroche">Passionné de tech, j'apprends en construisant de vraies applications.</p>
+
+          <!-- Boutons d'action principaux -->
+          <div class="hero-boutons">
+            <a href="#projets" class="btn btn-primaire" data-i18n="hero_btn_projets">Voir mes projets</a>
+            <a href="#contact" class="btn btn-secondaire" data-i18n="hero_btn_contact">Me contacter</a>
+          </div>
+        </div>
+
+        <!-- Colonne droite : photo avec halo bleu derrière -->
+        <div class="hero-photo-zone">
+          <div class="photo-halo">
+            <img src="assets/photo.png" alt="Portrait de RAZAFIMANANA Jean Marino" class="hero-photo">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         3. SECTION À PROPOS
+         ======================== -->
+    <section id="apropos" class="section anim-scroll">
+      <div class="container">
+        <h2 class="section-titre" data-i18n="apropos_titre">À propos</h2>
+        <p class="apropos-texte" data-i18n="apropos_texte">
+          Étudiant en L2 à l'ISPM (Informatique de Gestion, Génie Logiciel et Intelligence Artificielle), je conçois des applications web et mobiles. J'utilise Flutter pour créer des applications comme DelphyTrack et un logiciel de gestion scolaire. J'aime les interfaces simples à utiliser. Je suis disponible pour des projets de développement web et mobile.
+        </p>
+
+        <!-- Trois cartes avec les chiffres clés -->
+        <div class="grille-3">
+          <article class="carte carte-chiffre">
+            <span class="chiffre-valeur">L2</span>
+            <span class="chiffre-label" data-i18n="chiffre_niveau">Niveau d'études</span>
+          </article>
+          <article class="carte carte-chiffre">
+            <span class="chiffre-valeur">3</span>
+            <span class="chiffre-label" data-i18n="chiffre_projets">Projets réalisés</span>
+          </article>
+          <article class="carte carte-chiffre">
+            <span class="chiffre-valeur">7</span>
+            <span class="chiffre-label" data-i18n="chiffre_technos">Technologies</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         4. SECTION CE QUE JE FAIS
+         ======================== -->
+    <section id="services" class="section anim-scroll">
+      <div class="container">
+        <h2 class="section-titre" data-i18n="services_titre">Ce que je fais</h2>
+
+        <div class="grille-3">
+          <!-- Carte 1 : Développement mobile -->
+          <article class="carte carte-service">
+            <div class="service-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="service_1">Développement mobile (Flutter)</h3>
+          </article>
+
+          <!-- Carte 2 : Développement web -->
+          <article class="carte carte-service">
+            <div class="service-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="service_2">Développement web (HTML, CSS, JavaScript)</h3>
+          </article>
+
+          <!-- Carte 3 : Conception d'interfaces -->
+          <article class="carte carte-service">
+            <div class="service-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="service_3">Conception d'interfaces claires</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         5. SECTION COMPÉTENCES
+         ======================== -->
+    <section id="competences" class="section anim-scroll">
+      <div class="container">
+        <h2 class="section-titre" data-i18n="competences_titre">Compétences</h2>
+
+        <div class="grille-2">
+          <!-- Groupe niveau Intermédiaire -->
+          <article class="carte">
+            <h3 class="competence-niveau" data-i18n="niveau_intermediaire">Intermédiaire</h3>
+            <div class="badges-liste">
+              <span class="badge-tech">Flutter (Dart)</span>
+              <span class="badge-tech">HTML/CSS</span>
+              <span class="badge-tech">SQL</span>
+              <span class="badge-tech">PHP</span>
+              <span class="badge-tech">C</span>
+            </div>
+          </article>
+
+          <!-- Groupe niveau Débutant -->
+          <article class="carte">
+            <h3 class="competence-niveau" data-i18n="niveau_debutant">Débutant</h3>
+            <div class="badges-liste">
+              <span class="badge-tech">JavaScript</span>
+              <span class="badge-tech">Python</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         6. SECTION PROJETS (RANGÉE DE CARTES CLIQUABLES)
+         ======================== -->
+    <section id="projets" class="section anim-scroll">
+      <div class="container">
+        <h2 class="section-titre" data-i18n="projets_titre">Projets</h2>
+
+        <!-- Rangée horizontale des 3 cartes projets -->
+        <div class="projets-rangee">
+
+          <!-- CARTE 1 : DelphyTrack -->
+          <button type="button" class="project-card" data-target="modal-delphytrack">
+            <img src="assets/delphytrack/delphy-1.jpg" alt="DelphyTrack accueil mode clair" class="project-cover" loading="lazy">
+            <div class="project-card-corps">
+              <h3>DelphyTrack</h3>
+              <p class="project-resume" data-i18n="p1_resume">Application mobile de suivi d'habitudes avec séries, statistiques et mode clair/sombre.</p>
+              <div class="badges-liste">
+                <span class="badge-tech">Flutter</span>
+                <span class="badge-tech">Dart</span>
+              </div>
+              <span class="project-voir" data-i18n="voir_projet">Voir le projet</span>
+            </div>
+          </button>
+
+          <!-- CARTE 2 : Landing page de DelphyTrack -->
+          <button type="button" class="project-card" data-target="modal-landing">
+            <img src="assets/landing/landing-1.webp" alt="Aperçu de la landing page de DelphyTrack" class="project-cover" loading="lazy">
+            <div class="project-card-corps">
+              <h3 data-i18n="p2_titre">Landing page de DelphyTrack</h3>
+              <p class="project-resume" data-i18n="p2_resume">Site vitrine responsive présentant l'application mobile DelphyTrack.</p>
+              <div class="badges-liste">
+                <span class="badge-tech">HTML</span>
+                <span class="badge-tech">CSS</span>
+                <span class="badge-tech">JavaScript</span>
+              </div>
+              <span class="project-voir" data-i18n="voir_projet">Voir le projet</span>
+            </div>
+          </button>
+
+          <!-- CARTE 3 : LCA Atsimoniavoko -->
+          <button type="button" class="project-card" data-target="modal-lca">
+            <img src="assets/lca/lca-chargement.png" alt="Écran de chargement du logiciel LCA Atsimoniavoko" class="project-cover" loading="lazy">
+            <div class="project-card-corps">
+              <h3>LCA Atsimoniavoko</h3>
+              <p class="project-resume" data-i18n="p3_resume">Logiciel de gestion scolaire pour lycée développé sous Windows avec Flutter.</p>
+              <div class="badges-liste">
+                <span class="badge-tech">Flutter</span>
+                <span class="badge-tech">Dart</span>
+                <span class="badge-tech" data-i18n="p3_tech_win">Application Windows</span>
+              </div>
+              <span class="project-voir" data-i18n="voir_projet">Voir le projet</span>
+            </div>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         7. SECTION PARCOURS
+         ======================== -->
+    <section id="parcours" class="section anim-scroll">
+      <div class="container">
+        <h2 class="section-titre" data-i18n="parcours_titre">Parcours</h2>
+
+        <article class="carte carte-parcours">
+          <h3>ISPM</h3>
+          <p class="parcours-filiere" data-i18n="parcours_filiere">Informatique de Gestion, Génie Logiciel et Intelligence Artificielle</p>
+          <span class="badge-tech" data-i18n="parcours_niveau">Niveau L2 (en cours)</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================
+         8. SECTION CONTACT
+         ======================== -->
+    <section id="contact" class="section anim-scroll">
+      <div class="container">
+        <h2 class="section-titre" data-i18n="contact_titre">Contact</h2>
+
+        <article class="carte carte-contact">
+          <p class="contact-email">jeanmarino138@gmail.com</p>
+          <div class="contact-boutons">
+            <a href="mailto:jeanmarino138@gmail.com" class="btn btn-primaire" data-i18n="contact_btn_email">Écrire un email</a>
+            <a href="https://github.com/Marino-09" target="_blank" rel="noopener noreferrer" class="btn btn-secondaire">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================
+       9. PIED DE PAGE
+       ======================== -->
+  <footer class="footer">
+    <div class="container footer-contenu">
+      <p>© 2026 RAZAFIMANANA Jean Marino</p>
+      <a href="#accueil" class="retour-haut" data-i18n="footer_haut">Retour en haut</a>
+    </div>
+  </footer>
+
+  <!-- ========================
+       DIALOGUES DE DÉTAIL DES PROJETS
+       ======================== -->
+
+  <!-- DIALOGUE 1 : DelphyTrack -->
+  <dialog id="modal-delphytrack" class="projet-modal" aria-labelledby="titre-modal-delphy">
+    <div class="modal-contenu">
+      <button type="button" class="modal-fermer" aria-label="Fermer">✕</button>
+      <div class="projet-entete">
+        <h3 id="titre-modal-delphy">DelphyTrack</h3>
+        <span class="projet-role" data-i18n="p1_role">Rôle : Développeur</span>
+      </div>
+
+      <p class="projet-desc" data-i18n="p1_desc">
+        DelphyTrack est une application mobile de suivi d'habitudes conçue pour organiser sa journée simplement. Elle permet de suivre ses habitudes au quotidien avec un calendrier de la semaine et des filtres par moment de la journée. L'utilisateur peut aussi suivre sa régularité grâce aux séries et aux statistiques détaillées. L'application propose enfin des articles pour progresser et un affichage en mode clair ou sombre.
+      </p>
+
+      <ul class="projet-points">
+        <li data-i18n="p1_f1">Suivi quotidien avec calendrier de la semaine et filtres Matin / Midi / Soir</li>
+        <li data-i18n="p1_f2">Séries de jours consécutifs et statistiques par semaine, mois et année avec taux de réussite</li>
+        <li data-i18n="p1_f3">Challenges, rappels personnalisés et organisation par catégories</li>
+        <li data-i18n="p1_f4">Section d'articles « Explorer » (routines, productivité, bien-être)</li>
+        <li data-i18n="p1_f5">Export des données, mode clair et mode sombre</li>
+      </ul>
+
+      <div class="badges-liste">
+        <span class="badge-tech">Flutter</span>
+        <span class="badge-tech">Dart</span>
+      </div>
+
+      <!-- Carrousel d'images (delphy-1 à delphy-5) -->
+      <div class="carrousel">
+        <button type="button" class="carrousel-btn carrousel-prev" aria-label="Image précédente">‹</button>
+        <div class="carrousel-piste">
+          <img src="assets/delphytrack/delphy-1.jpg" alt="DelphyTrack accueil mode clair" class="carrousel-slide" loading="lazy">
+          <img src="assets/delphytrack/delphy-2.jpg" alt="DelphyTrack accueil mode sombre" class="carrousel-slide" loading="lazy">
+          <img src="assets/delphytrack/delphy-3.jpg" alt="DelphyTrack écran statistiques" class="carrousel-slide" loading="lazy">
+          <img src="assets/delphytrack/delphy-4.jpg" alt="DelphyTrack section Explorer" class="carrousel-slide" loading="lazy">
+          <img src="assets/delphytrack/delphy-5.jpg" alt="DelphyTrack menu de navigation" class="carrousel-slide" loading="lazy">
+        </div>
+        <button type="button" class="carrousel-btn carrousel-next" aria-label="Image suivante">›</button>
+      </div>
+
+      <!-- AJOUTER ICI LE LIEN GITHUB -->
+    </div>
+  </dialog>
+
+  <!-- DIALOGUE 2 : Landing page de DelphyTrack -->
+  <dialog id="modal-landing" class="projet-modal" aria-labelledby="titre-modal-landing">
+    <div class="modal-contenu">
+      <button type="button" class="modal-fermer" aria-label="Fermer">✕</button>
+      <div class="projet-entete">
+        <h3 id="titre-modal-landing" data-i18n="p2_titre">Landing page de DelphyTrack</h3>
+        <span class="projet-role" data-i18n="p2_role">Rôle : Développeur</span>
+      </div>
+
+      <p class="projet-desc" data-i18n="p2_desc">
+        Ce site vitrine présente l'application mobile DelphyTrack sur le web. Il regroupe une section d'accueil, une présentation des fonctionnalités, une grille de tarifs et un appel au téléchargement. Son design moderne est pensé pour s'adapter aux écrans d'ordinateur et de smartphone.
+      </p>
+
+      <p class="projet-mention" data-i18n="p2_mention">
+        Page de présentation : certains contenus (avis, tarifs) sont des exemples.
+      </p>
+
+      <ul class="projet-points">
+        <li data-i18n="p2_f1">Section d'accueil claire présentant l'application</li>
+        <li data-i18n="p2_f2">Mise en avant des principales fonctionnalités</li>
+        <li data-i18n="p2_f3">Section tarifs et bouton d'appel au téléchargement</li>
+        <li data-i18n="p2_f4">Mise en page moderne et responsive</li>
+      </ul>
+
+      <div class="badges-liste">
+        <span class="badge-tech">HTML</span>
+        <span class="badge-tech">CSS</span>
+        <span class="badge-tech">JavaScript</span>
+      </div>
+
+      <!-- Carrousel d'images (landing-1 et landing-2) -->
+      <div class="carrousel">
+        <button type="button" class="carrousel-btn carrousel-prev" aria-label="Image précédente">‹</button>
+        <div class="carrousel-piste">
+          <img src="assets/landing/landing-1.webp" alt="Aperçu 1 de la landing page de DelphyTrack" class="carrousel-slide" loading="lazy">
+          <img src="assets/landing/landing-2.webp" alt="Aperçu 2 de la landing page de DelphyTrack" class="carrousel-slide" loading="lazy">
+        </div>
+        <button type="button" class="carrousel-btn carrousel-next" aria-label="Image suivante">›</button>
+      </div>
+
+      <!-- AJOUTER ICI LE LIEN -->
+    </div>
+  </dialog>
+
+  <!-- DIALOGUE 3 : LCA Atsimoniavoko -->
+  <dialog id="modal-lca" class="projet-modal" aria-labelledby="titre-modal-lca">
+    <div class="modal-contenu">
+      <button type="button" class="modal-fermer" aria-label="Fermer">✕</button>
+      <div class="projet-entete">
+        <h3 id="titre-modal-lca">LCA Atsimoniavoko</h3>
+        <span class="projet-role" data-i18n="p3_role">Rôle : Développeur (conçu et développé seul)</span>
+      </div>
+
+      <p class="projet-desc" data-i18n="p3_desc">
+        LCA Atsimoniavoko est un logiciel de gestion scolaire conçu et développé seul pour un lycée, sous forme d'application de bureau Windows. Il centralise la gestion quotidienne de l'établissement, du suivi des élèves et des enseignants jusqu'aux examens et aux finances. L'outil facilite la recherche par classe, le suivi par année scolaire ainsi que l'impression et l'export PDF de documents.
+      </p>
+
+      <ul class="projet-points">
+        <li data-i18n="p3_f1">Tableau de bord général de l'établissement</li>
+        <li data-i18n="p3_f2">Gestion des élèves, des enseignants, de la scolarité et des examens et résultats</li>
+        <li data-i18n="p3_f3">Suivi des finances (écolage, fournitures, salaires des enseignants, droits d'inscription) et comptabilité</li>
+        <li data-i18n="p3_f4">Recherche rapide, filtres par classe et gestion par année scolaire</li>
+        <li data-i18n="p3_f5">Impression et export des documents au format PDF</li>
+      </ul>
+
+      <div class="badges-liste">
+        <span class="badge-tech">Flutter</span>
+        <span class="badge-tech">Dart</span>
+        <span class="badge-tech" data-i18n="p3_tech_win">Application Windows</span>
+      </div>
+
+      <!-- Carrousel d'images (lca-chargement et lca-accueil) -->
+      <div class="carrousel">
+        <button type="button" class="carrousel-btn carrousel-prev" aria-label="Image précédente">‹</button>
+        <div class="carrousel-piste">
+          <img src="assets/lca/lca-chargement.png" alt="Écran de chargement de LCA Atsimoniavoko" class="carrousel-slide" loading="lazy">
+          <img src="assets/lca/lca-accueil.png" alt="Écran d'accueil du logiciel LCA Atsimoniavoko" class="carrousel-slide" loading="lazy">
+        </div>
+        <button type="button" class="carrousel-btn carrousel-next" aria-label="Image suivante">›</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Fichier JavaScript placé à la fin pour ne pas bloquer l'affichage HTML -->
+  <script src="script.js"></script>
+</body>
+</html>

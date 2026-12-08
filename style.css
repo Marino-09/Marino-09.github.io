@@ -1,0 +1,770 @@
+/* ==================================================
+   1. VARIABLES CSS (COULEURS ET STYLE GLOBAL)
+   ================================================== */
+:root {
+  --bg-fond: #0a1628;          /* Bleu marine sombre du fond principal */
+  --bg-carte: #0f2038;         /* Bleu un peu plus clair pour les cartes */
+  --bordure: #1e3556;          /* Couleur des bordures fines */
+  --accent-bleu: #3b82f6;      /* Bleu vif principal */
+  --accent-ambre: #f59e0b;     /* Ambre réservé uniquement au bouton CV */
+  --texte-principal: #e6edf7;  /* Blanc bleuté très lisible */
+  --texte-secondaire: #9fb0c8; /* Gris bleuté pour les descriptions */
+  --rayon: 12px;               /* Arrondi des cartes et boutons */
+}
+
+/* Réinitialisation simple pour éviter les marges surprises */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Défilement fluide quand on clique sur un lien du menu */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-fond);
+  color: var(--texte-principal);
+  line-height: 1.6;
+  overflow-x: hidden; /* Empêche tout défilement horizontal */
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Conteneur centré avec marges latérales */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==================================================
+   2. BARRE DE NAVIGATION FIXE
+   ================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: rgba(10, 22, 40, 0.85);
+  backdrop-filter: blur(10px); /* Léger flou derrière la barre */
+  border-bottom: 1px solid var(--bordure);
+}
+
+.navbar-contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  gap: 16px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--texte-principal);
+}
+
+/* Bouton burger affiché sur mobile */
+.burger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--texte-principal);
+}
+
+/* Menu mobile fermé par défaut */
+.nav-menu {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  background-color: var(--bg-carte);
+  border-bottom: 1px solid var(--bordure);
+  padding: 20px;
+}
+
+/* Classe ajoutée par JS pour ouvrir le menu mobile */
+.nav-menu.ouvert {
+  display: flex;
+}
+
+.nav-menu a {
+  color: var(--texte-secondaire);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a:focus-visible {
+  color: var(--texte-principal);
+}
+
+.nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* Bouton FR | EN */
+.btn-lang {
+  background-color: transparent;
+  color: var(--texte-principal);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-lang:hover,
+.btn-lang:focus-visible {
+  border-color: var(--accent-bleu);
+  transform: translateY(-2px);
+}
+
+/* ==================================================
+   3. BOUTONS ET ANIMATION AU SURVOL
+   ================================================== */
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: var(--rayon);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* Survol des boutons : monte de 3px avec ombre */
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.btn-primaire {
+  background-color: var(--accent-bleu);
+  color: #ffffff;
+}
+
+.btn-secondaire {
+  background-color: transparent;
+  border: 1px solid var(--bordure);
+  color: var(--texte-principal);
+}
+
+/* Seul élément utilisant la couleur ambre */
+.btn-cv,
+.nav-menu a.btn-cv {
+  background-color: var(--accent-ambre);
+  color: #0a1628;
+  padding: 9px 16px;
+  font-size: 0.9rem;
+}
+
+.nav-menu a.btn-cv:hover,
+.nav-menu a.btn-cv:focus-visible {
+  color: #0a1628;
+}
+
+/* ==================================================
+   4. SECTION HERO (ACCUEIL)
+   ================================================== */
+.hero {
+  padding: 110px 0 70px;
+}
+
+/* Mobile-first : 1 colonne, photo au-dessus du texte */
+.hero-grille {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 36px;
+}
+
+/* Animation d'apparition du texte à l'ouverture */
+@keyframes apparitionHero {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-texte {
+  width: 100%;
+  max-width: 100%;
+  animation: apparitionHero 0.7s ease forwards;
+}
+
+.badge-dispo {
+  display: inline-block;
+  max-width: 100%;
+  background-color: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  color: #93c5fd;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+}
+
+.hero-texte h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.hero-titre {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent-bleu);
+  margin-bottom: 14px;
+}
+
+.hero-accroche {
+  color: var(--texte-secondaire);
+  margin-bottom: 26px;
+  max-width: 540px;
+}
+
+.hero-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Photo avec halo bleu clair en dégradé derrière (sans modifier la photo) */
+.hero-photo-zone {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.photo-halo {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.45) 0%, rgba(59, 130, 246, 0.12) 60%, transparent 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.hero-photo {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border-radius: 16px;
+}
+
+/* ==================================================
+   5. SECTIONS ET CARTES
+   ================================================== */
+.section {
+  padding: 70px 0;
+}
+
+.section-titre {
+  font-size: 1.75rem;
+  margin-bottom: 28px;
+  border-left: 4px solid var(--accent-bleu);
+  padding-left: 14px;
+}
+
+/* Style commun à toutes les cartes */
+.carte {
+  background-color: var(--bg-carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Survol des cartes : monte légèrement avec ombre */
+.carte:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Grilles responsive en mobile-first (1 colonne par défaut) */
+.grille-2,
+.grille-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.apropos-texte {
+  color: var(--texte-secondaire);
+  max-width: 780px;
+  margin-bottom: 30px;
+  font-size: 1.02rem;
+}
+
+.carte-chiffre {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chiffre-valeur {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent-bleu);
+}
+
+.chiffre-label {
+  color: var(--texte-secondaire);
+}
+
+.carte-service {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.service-icone {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: rgba(59, 130, 246, 0.12);
+  color: var(--accent-bleu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.competence-niveau {
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+}
+
+.badges-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.badge-tech {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: rgba(59, 130, 246, 0.12);
+  border: 1px solid var(--bordure);
+  color: var(--texte-principal);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* ==================================================
+   6. SECTION PROJETS (RANGÉE DE CARTES, DIALOGUE ET CARROUSEL)
+   ================================================== */
+/* Rangée horizontale en Flexbox avec défilement fluide sur mobile */
+.projets-rangee {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bordure) transparent;
+}
+
+/* Carte projet cliquable (environ 85% de largeur sur mobile) */
+.project-card {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-family: inherit;
+  color: var(--texte-principal);
+  background-color: var(--bg-carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Image de couverture au ratio 16/10 */
+.project-cover {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.project-card-corps {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.project-card-corps h3 {
+  font-size: 1.25rem;
+}
+
+.project-resume {
+  color: var(--texte-secondaire);
+  font-size: 0.94rem;
+}
+
+.project-voir {
+  margin-top: auto;
+  color: var(--accent-bleu);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Bloque le défilement de la page quand un dialogue est ouvert */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Fenêtre de détail du projet (<dialog>) */
+.projet-modal {
+  margin: auto;
+  width: 95vw;
+  max-width: 820px;
+  max-height: 92vh;
+  background-color: var(--bg-carte);
+  color: var(--texte-principal);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 0;
+  overflow-y: auto;
+}
+
+.projet-modal::backdrop {
+  background-color: rgba(5, 10, 20, 0.85);
+}
+
+.modal-contenu {
+  position: relative;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-fermer {
+  position: sticky;
+  top: 0;
+  align-self: flex-end;
+  z-index: 10;
+  background-color: var(--bg-fond);
+  color: var(--texte-principal);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.modal-fermer:hover,
+.modal-fermer:focus-visible {
+  border-color: var(--accent-bleu);
+}
+
+.projet-entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.projet-entete h3 {
+  font-size: 1.35rem;
+}
+
+.projet-role {
+  color: var(--accent-bleu);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.projet-desc {
+  color: var(--texte-secondaire);
+}
+
+.projet-mention {
+  color: var(--texte-secondaire);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+.projet-points {
+  padding-left: 20px;
+  color: var(--texte-secondaire);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Carrousel d'images dans le dialogue */
+.carrousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.carrousel-piste {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  width: 100%;
+  scrollbar-width: none; /* Masque la barre sur Firefox */
+}
+
+.carrousel-piste::-webkit-scrollbar {
+  display: none; /* Masque la barre sur Chrome/Safari */
+}
+
+.carrousel-slide {
+  flex: 0 0 90%;
+  max-height: 70vh;
+  object-fit: contain;
+  scroll-snap-align: center;
+  border-radius: 8px;
+  background-color: var(--bg-fond);
+}
+
+.carrousel-btn {
+  position: absolute;
+  z-index: 5;
+  background-color: rgba(10, 22, 40, 0.85);
+  color: var(--texte-principal);
+  border: 1px solid var(--bordure);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carrousel-prev {
+  left: 8px;
+}
+
+.carrousel-next {
+  right: 8px;
+}
+
+/* Masque les boutons du carrousel s'il n'y a qu'une seule image */
+.carrousel:has(.carrousel-slide:only-child) .carrousel-btn {
+  display: none;
+}
+
+/* ==================================================
+   7. PARCOURS, CONTACT ET PIED DE PAGE
+   ================================================== */
+.carte-parcours {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.parcours-filiere {
+  color: var(--texte-secondaire);
+}
+
+.carte-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.contact-email {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.contact-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.footer {
+  border-top: 1px solid var(--bordure);
+  padding: 28px 0;
+  margin-top: 30px;
+}
+
+.footer-contenu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--texte-secondaire);
+  font-size: 0.9rem;
+}
+
+.retour-haut:hover {
+  color: var(--accent-bleu);
+}
+
+/* ==================================================
+   8. ANIMATION AU DÉFILEMENT (INTERSECTION OBSERVER)
+   ================================================== */
+.anim-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.anim-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================================================
+   9. MEDIA QUERIES (768px ET 1024px)
+   ================================================== */
+/* Tablette à partir de 768px */
+@media (min-width: 768px) {
+  .grille-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grille-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .project-card {
+    flex: 0 0 48%;
+  }
+
+  .hero-texte h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* Écran PC à partir de 1024px */
+@media (min-width: 1024px) {
+  /* On cache le bouton burger et on affiche le menu en ligne */
+  .burger {
+    display: none;
+  }
+
+  .nav-menu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: static;
+    width: auto;
+    background: none;
+    border: none;
+    padding: 0;
+    gap: 20px;
+  }
+
+  .nav-actions {
+    margin-top: 0;
+    margin-left: 8px;
+  }
+
+  /* Hero en 2 colonnes : texte à gauche, photo à droite */
+  .hero {
+    padding: 130px 0 90px;
+  }
+
+  .hero-grille {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .hero-texte h1 {
+    font-size: 3rem;
+  }
+
+  /* Sur PC, les 3 cartes projets tiennent côte à côte */
+  .projets-rangee {
+    overflow-x: visible;
+  }
+
+  .project-card {
+    flex: 1 1 0;
+  }
+}
+
+/* ==================================================
+   10. ACCESSIBILITÉ : RÉDUCTION DES ANIMATIONS
+   ================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .anim-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}
