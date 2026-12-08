@@ -227,7 +227,7 @@ function appliquerLangue(langue) {
   });
 
   // Met à jour le lien du CV selon la langue
-  cvBtn.href = langue === "fr" ? "assets/cv-fr.pdf" : "assets/cv-en.pdf";
+  cvBtn.href = langue === "fr" ? "Assets/cv-fr.pdf" : "Assets/cv-en.pdf";
 
   // Sauvegarde le choix dans localStorage (protégé par try/catch)
   try {
