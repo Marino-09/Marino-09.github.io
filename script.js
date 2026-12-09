@@ -252,3 +252,17 @@ try {
 } catch (erreur) {
   // Langue par défaut : français
 }
+
+// ==================================================
+// 5. APPARITION EN FONDU DES IMAGES AU CHARGEMENT
+// ==================================================
+// On parcourt toutes les images de la page
+document.querySelectorAll("img").forEach((image) => {
+  // Si l'image est déjà en cache, on l'affiche directement
+  if (image.complete) {
+    image.classList.add("image-chargee");
+  } else {
+    // Sinon, on attend qu'elle finisse de charger pour lancer le fondu
+    image.addEventListener("load", () => image.classList.add("image-chargee"));
+  }
+});

@@ -36,6 +36,14 @@ body {
 img {
   max-width: 100%;
   display: block;
+  /* Les images sont invisibles avant chargement puis apparaissent en fondu */
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+/* Classe ajoutée par JS quand l'image est prête */
+img.image-chargee {
+  opacity: 1;
 }
 
 a {
@@ -766,5 +774,9 @@ body:has(dialog[open]) {
   .anim-scroll {
     opacity: 1;
     transform: none;
+  }
+
+  img {
+    opacity: 1;
   }
 }
